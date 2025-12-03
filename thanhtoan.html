@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanh toán</title>
+
+<style>
+:root{
+  --primary:#f97316;
+  --card:#fff;
+  --bg:#f5f5f5;
+  --muted:#6b7280;
+}
+body{
+  margin:0;
+  font-family:Inter,Segoe UI,Roboto;
+  background:var(--bg);
+}
+.container{
+  max-width:900px;
+  margin:20px auto;
+  padding:0 16px;
+}
+h2{ margin-top:0; }
+
+
+.checkout-box{
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 4px 14px rgba(0,0,0,0.08);
+  margin-bottom:20px;
+}
+
+.item{
+  display:flex;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid #eee;
+}
+.item img{
+  width:70px;
+  height:70px;
+  border-radius:8px;
+  object-fit:cover;
+}
+.item-title{ font-weight:600; }
+
+.row{
+  display:flex;
+  justify-content:space-between;
+  padding:6px 0;
+}
+
+.total{
+  font-size:20px;
+  font-weight:700;
+  color:#000;
+}
+
+.btn{
+  width:100%;
+  padding:14px;
+  background:var(--primary);
+  color:#fff;
+  border:0;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:16px;
+  margin-top:12px;
+}
+
+.input{
+  width:100%;
+  padding:12px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  margin-top:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Thanh toán</h2>
+
+  
+  <div class="checkout-box">
+    <h3>Sản phẩm</h3>
+    <div id="items"></div>
+  </div>
+
+  
+  <div class="checkout-box">
+    <h3>Mã giảm giá</h3>
+    <input id="voucher" class="input" placeholder="Nhập mã voucher (VD: GIAM10)">
+    <button onclick="applyVoucher()" class="btn" style="margin-top:10px;">Áp dụng</button>
+  </div>
+
+  
+  <div class="checkout-box">
+    <h3>Thanh toán</h3>
+
+    <div class="row"><span>Tạm tính</span> <span id="subtotal">0₫</span></div>
+    <div class="row"><span>Phí vận chuyển</span> <span id="ship">30.000₫</span></div>
+    <div class="row"><span>Giảm giá</span> <span id="discount">0₫</span></div>
+
+    <div class="row total">
+      <span>Tổng thanh toán</span>
+      <span id="total">0₫</span>
+    </div>
+
+    <button class="btn" onclick="finishPay()">Hoàn tất thanh toán</button>
+  </div>
+</div>
+
+<script>
+const format = n => n.toLocaleString("vi-VN")+"₫";
+
+let cart = JSON.parse(localStorage.getItem("cart") || "{}");
+let subtotal = 0;
+let discount = 0;
+let ship = 30000;
+
+
+const productsData = JSON.parse(localStorage.getItem("productsData")) 
+  || []; 
+
+
+const fallbackProducts = [
+  {id:1,title:'Áo thun nam - Basic',price:150000,img:'aothun.jpg'},
+  {id:2,title:'Tai nghe Bluetooth',price:350000,img:'tainghe.jpg'},
+  {id:3,title:'Giày thể thao',price:550000,img:'giaythethao.jpg'},
+  {id:4,title:'Điện thoại Iphone 17',price:4200000,img:'dienthoai.jpg'},
+  
+];
+
+const products = productsData.length ? productsData : fallbackProducts;
+
+
+function loadCart(){
+  const box = document.getElementById("items");
+  box.innerHTML = "";
+
+  subtotal = 0;
+
+  for(const id in cart){
+    const qty = cart[id];
+    const p = products.find(x => x.id == id);
+    if(!p) continue;
+
+    subtotal += p.price * qty;
+
+    box.innerHTML += `
+      <div class="item">
+        <img src="${p.img}">
+        <div>
+          <div class="item-title">${p.title}</div>
+          <div>${format(p.price)} x ${qty}</div>
+          <div><b>${format(p.price * qty)}</b></div>
+        </div>
+      </div>
+    `;
+  }
+
+  updateTotal();
+}
+
+function updateTotal(){
+  document.getElementById("subtotal").textContent = format(subtotal);
+  document.getElementById("discount").textContent = "- " + format(discount);
+  document.getElementById("ship").textContent = format(ship);
+  document.getElementById("total").textContent = format(subtotal + ship - discount);
+}
+
+function applyVoucher(){
+  const code = document.getElementById("voucher").value.trim().toUpperCase();
+
+  
+  discount = 0;
+  ship = 30000;
+
+  if(code === "GIAM10"){
+    discount = subtotal * 0.10;
+    alert("Áp dụng mã giảm 10%");
+  }
+  else if(code === "FREESHIP"){
+    ship = 0;
+    alert("Áp dụng mã FREESHIP (Miễn phí vận chuyển)");
+  }
+  else{
+    alert("Mã không hợp lệ");
+  }
+
+  updateTotal();
+}
+
+
+function finishPay(){
+  alert("Thanh toán thành công!");
+  localStorage.removeItem("cart");
+  window.location.href = "index.html";
+}
+
+loadCart();
+</script>
+
+</body>
+</html>

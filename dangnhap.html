@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập & Đăng ký</title>
+
+   
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 350px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            border: none;
+            color: white;
+            background: #ff6600;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #e05500;
+        }
+
+        .switch {
+            text-align: center;
+            margin-top: 12px;
+            color: #007bff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    
+    <div class="container" id="loginBox">
+        <h2>Đăng nhập</h2>
+
+        <input type="text" id="loginUser" placeholder="Tên đăng nhập">
+        <input type="password" id="loginPass" placeholder="Mật khẩu">
+
+        <button onclick="login()">Đăng nhập</button>
+
+        <div class="switch" onclick="showSignup()">
+            Chưa có tài khoản? Đăng ký
+        </div>
+    </div>
+
+   
+    <div class="container" id="signupBox" style="display:none">
+        <h2>Tạo tài khoản</h2>
+
+        <input type="text" id="newUser" placeholder="Tên đăng nhập">
+        <input type="password" id="newPass" placeholder="Mật khẩu">
+
+        <button onclick="signup()">Đăng ký</button>
+
+        <div class="switch" onclick="showLogin()">
+            Đã có tài khoản? Đăng nhập
+        </div>
+    </div>
+
+    
+    <script>
+        
+        function showSignup() {
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("signupBox").style.display = "block";
+        }
+
+        function showLogin() {
+            document.getElementById("signupBox").style.display = "none";
+            document.getElementById("loginBox").style.display = "block";
+        }
+
+        
+        function signup() {
+            const u = document.getElementById("newUser").value;
+            const p = document.getElementById("newPass").value;
+
+            if (!u || !p) {
+                alert("Vui lòng nhập đầy đủ thông tin!");
+                return;
+            }
+
+            const acc = { username: u, password: p };
+
+            localStorage.setItem("account", JSON.stringify(acc));
+
+            alert("Tạo tài khoản thành công!");
+            showLogin();
+        }
+
+        
+        function login() {
+            const u = document.getElementById("loginUser").value;
+            const p = document.getElementById("loginPass").value;
+
+            const saved = JSON.parse(localStorage.getItem("account"));
+
+            if (!saved) {
+                alert("Bạn chưa có tài khoản. Hãy đăng ký!");
+                return;
+            }
+
+            if (u === saved.username && p === saved.password) {
+                alert("Đăng nhập thành công!");
+                localStorage.setItem("loggedIn", "true");
+
+               
+                window.location.href = "index.html";
+            } else {
+                alert("Sai tài khoản hoặc mật khẩu!");
+            }
+        }
+    </script>
+
+</body>
+</html>

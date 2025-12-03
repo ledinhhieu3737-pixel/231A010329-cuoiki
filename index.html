@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ - Shop Online</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial;
+            background:#f5f5f5;
+        }
+
+     
+        nav{
+            background:#222;
+            color:white;
+            padding:12px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .logo{
+            font-size:22px;
+            font-weight:bold;
+        }
+
+        ul{
+            list-style:none;
+            display:flex;
+            gap:25px;
+        }
+
+        ul li a{
+            text-decoration:none;
+            color:white;
+            padding:8px 14px;
+            transition:0.3s;
+        }
+
+        ul li a:hover{
+            background:#ff6600;
+            border-radius:6px;
+        }
+
+       
+        .banner{
+            background:#555;
+            color:white;
+            text-align:center;
+            padding:80px 20px;
+        }
+
+        .banner h1{
+            font-size:40px;
+        }
+
+        .banner button{
+            margin-top:15px;
+            padding:12px 20px;
+            background:#ff6600;
+            border:none;
+            color:white;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        
+        .product-list{
+            display:flex;
+            gap:20px;
+            justify-content:center;
+            padding:30px;
+        }
+
+        .product{
+            width:220px;
+            background:white;
+            padding:15px;
+            border-radius:10px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+            text-align:center;
+        }
+    </style>
+</head>
+<body>
+
+
+<script>
+if (localStorage.getItem("loggedIn") !== "true") {
+    alert("Bạn phải đăng nhập trước!");
+    location.href = "dangnhap.html";
+}
+</script>
+
+<nav>
+    <div class="logo">ShopOnline</div>
+    <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="sanpham.html">Sản phẩm</a></li>
+        <li><a href="voucher.html">Voucher</a></li>
+        <li><a href="#" onclick="logout()">Đăng xuất</a></li>
+    </ul>
+
+    <div style="color:#ff6600; font-weight:bold;">
+        Xin chào, <span id="username"></span>
+    </div>
+</nav>
+
+<header class="banner">
+    <h1>Chào mừng bạn đến Shop Online</h1>
+    <p>Mua sắm thoải mái – giá rẻ mỗi ngày!</p>
+    <button onclick="location.href='sanpham.html'">Xem sản phẩm</button>
+</header>
+
+<h2 style="text-align:center; margin-top:30px;">Sản phẩm nổi bật</h2>
+
+<section class="product-list">
+    <div class="product">
+        <img src="aothun.jpg" width="100%">
+        <h3>Áo thun nam</h3>
+        <p>150.000đ</p>
+    </div>
+
+    <div class="product">
+        <img src="giaythethao.jpg" width="100%">
+        <h3>Giày sneaker</h3>
+        <p>550.000đ</p>
+    </div>
+</section>
+
+<script>
+    
+    const acc = JSON.parse(localStorage.getItem("account"));
+    if (acc) {
+        document.getElementById("username").innerText = acc.username;
+    }
+
+  
+    function logout() {
+        localStorage.removeItem("loggedIn");
+        alert("Đã đăng xuất!");
+        location.href = "dangnhap.html";
+    }
+</script>
+
+</body>
+</html>
